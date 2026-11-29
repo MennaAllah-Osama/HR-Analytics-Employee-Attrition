@@ -20,6 +20,7 @@ This project aims to investigate employee characteristics and workplace factors 
 - Identify employee groups with higher attrition rates.
 - Explore relationships between employee characteristics and attrition.
 - Investigate potential factors associated with employee turnover.
+- Develop an interactive HR analytics dashboard.
 - Provide actionable recommendations to support employee retention.
 
 ## 4. Dataset Overview
@@ -41,7 +42,7 @@ The following tools and technologies are used in this project:
 - **Matplotlib:** Data visualization.
 - **Seaborn:** Statistical data visualization.
 - **Google Colab:** Development environment.
-- **Power BI:** Planned for building an interactive HR analytics dashboard.
+- **Power BI:** Interactive dashboard development and data visualization.
 - **GitHub:** Project documentation and version control.
 
 ## 6. Data Cleaning & Preparation
@@ -53,17 +54,16 @@ The dataset was inspected and prepared before conducting exploratory data analys
 - The dataset contains 1,470 rows and 35 columns.
 - No missing values were detected.
 - No fully duplicated records were found.
-- No duplicate EmployeeNumber values were detected.
-- No negative values were found in the checked numerical columns.
-- All checked ordinal features were within their expected valid ranges.
 
 ### Data Cleaning
 
 - Removed `EmployeeCount`, `Over18`, and `StandardHours` because they contain constant values.
-- Removed `EmployeeNumber` because it is a unique identifier and does not provide analytical value.
+- Retained `EmployeeNumber` as an identifier for employee records, but excluded it from analytical features.
 - Retained valid zero values in experience-related columns.
 - Created readable label columns for ordinal features to improve interpretation and visualization.
 - Created an `AgeGroup` column to group employees into age categories.
+- Created a `TenureGroup` column to analyze employees based on their years at the company.
+- Exported the cleaned dataset to CSV for use in Power BI.
 
 ### Outlier Investigation
 
@@ -77,98 +77,125 @@ Therefore, no records were removed solely because they were detected as statisti
 
 Exploratory Data Analysis was conducted to identify patterns and relationships between employee characteristics and attrition.
 
-The completed analyses include:
+The analyses include:
 
+### Employee Demographics
 - Overall Employee Attrition Analysis.
 - Age Analysis.
 - Gender Analysis.
 - Marital Status Analysis.
+
+### Job and Workplace Factors
 - Department Analysis.
 - Job Role Analysis.
-- Overtime Analysis.
 - Job Satisfaction Analysis.
+- Overtime Analysis.
+- Job Level Analysis.
+- Work-Life Balance Analysis.
+
+### Compensation and Experience
 - Monthly Income Analysis.
 - Monthly Income by Job Level and Attrition.
 - Years at Company Analysis.
+- Total Working Years Analysis.
+- Distance from Home Analysis.
 
 ## 8. Key Findings
 
 The following findings were identified from the completed exploratory data analysis:
 
 ### Overall Attrition
-
 - 237 employees (16.12%) left the company.
 - 1,233 employees (83.88%) stayed with the company.
 
 ### Age
-
 - Employees aged 18–25 have the highest attrition rate (35.77%).
 - Employees aged 36–45 have the lowest attrition rate (9.19%).
 
 ### Gender
-
 - Male employees have a slightly higher attrition rate (17.01%) compared to female employees (14.80%).
 
 ### Marital Status
-
 - Single employees have the highest attrition rate (25.53%).
 - Divorced employees have the lowest attrition rate (10.09%).
 
 ### Department
-
 - Sales has the highest attrition rate (20.63%).
 - Research & Development has the lowest attrition rate (13.84%).
 
 ### Job Role
-
 - Sales Representatives have the highest attrition rate (39.76%).
 - Research Directors have the lowest attrition rate (2.50%).
 
 ### Overtime
-
 - Employees working overtime have an attrition rate of 30.53%.
 - Employees not working overtime have an attrition rate of 10.44%.
 
 ### Job Satisfaction
-
 - Employees with Low Job Satisfaction have the highest attrition rate (22.84%).
 - Employees with Very High Job Satisfaction have the lowest attrition rate (11.33%).
 
 ### Monthly Income
-
 - Employees who left had a lower average monthly income (4,787.09) compared to employees who stayed (6,832.74).
 - Monthly income generally increases with job level.
 
-### Years at Company
+### Job Level
+- Level 1 employees have the highest attrition rate (26.34%).
+- Level 1 employees account for approximately 60.3% of all employees who left.
 
-- Employees with 0–1 year of service have the highest attrition rate (approximately 35%).
-- Attrition decreases as employees spend more time at the company, reaching approximately 8% among employees with more than 10 years of service.
+### Years at Company
+- Employees with 0–1 year of service have the highest attrition rate (approximately 34.9%).
+- Attrition decreases across longer tenure groups, reaching approximately 8.1% among employees with more than 10 years of service.
 
 *Note: These findings describe patterns and associations in the dataset and do not establish cause-and-effect relationships.*
 
 ## 9. Power BI Dashboard
 
-**Status: Planned**
+An interactive HR analytics dashboard is being developed using Power BI to present the main findings and allow users to explore employee attrition patterns.
 
-An interactive HR analytics dashboard will be developed using Power BI to present the main findings and allow users to explore employee attrition patterns.
+The dashboard is organized into three pages:
+
+### Page 1: HR Overview
+Provides an overview of employee attrition through:
+- Total Employees.
+- Attrition Rate.
+- Employees Left.
+- Active Employees.
+- Attrition by Age Group.
+- Attrition by Department.
+- Attrition by Job Role.
+- Employee Attrition Distribution.
+
+### Page 2: Attrition Analysis
+Explores factors associated with employee attrition through:
+- Attrition by Job Satisfaction.
+- Attrition by Years at Company.
+- Attrition by Job Level.
+- Average Monthly Income by Job Level and Attrition.
+- Additional analyses of workplace and employee characteristics.
+
+### Page 3: HR Recommendations
+Presents key findings and practical recommendations based on the analysis, helping translate data insights into potential HR actions.
 
 ## 10. Business Recommendations
 
-Based on the completed exploratory analysis, the following preliminary recommendations are suggested:
+Based on the exploratory analysis, the following recommendations are suggested:
 
-- Improve onboarding and provide additional support for new employees.
-- Investigate the reasons behind higher attrition among younger employees.
-- Review workload, sales targets, and working conditions for Sales Representatives.
-- Evaluate overtime practices and their relationship with employee work-life balance.
-- Improve employee engagement and address concerns related to job satisfaction.
-- Review compensation differences while considering job level, job role, and work experience.
+1. **Review Overtime:** Reduce excessive workload and monitor overtime practices.
+2. **Improve Onboarding:** Provide early support and regular manager check-ins.
+3. **Career Progression:** Improve career and pay opportunities for Level 1 employees.
+4. **Monitor Satisfaction:** Conduct regular surveys and follow up on low satisfaction scores.
+5. **Address High-Risk Roles:** Investigate working conditions among Sales Representatives and Laboratory Technicians.
+6. **Support Young Employees:** Provide mentoring and development opportunities for employees aged 18–25.
 
-These recommendations should be further evaluated using additional analysis and business context.
+These recommendations are based on observed associations and should be further evaluated using additional analysis and business context.
 
 ## 11. Conclusion
 
-**Status: In Progress**
+This project explores employee attrition through data cleaning, exploratory data analysis, and interactive visualization.
 
-The exploratory analysis has identified several employee groups and workplace factors associated with higher attrition rates.
+The analysis identified employee groups with higher attrition rates and highlighted workplace and compensation patterns associated with employee turnover.
 
-The findings will be used to develop an interactive HR analytics dashboard and provide data-driven recommendations to support employee retention.
+The findings were translated into practical HR recommendations that may support better employee retention strategies and more informed workforce decisions.
+
+The project demonstrates the use of Python and Power BI to transform raw employee data into meaningful business insights.
